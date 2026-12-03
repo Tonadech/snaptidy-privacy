@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>นโยบายความเป็นส่วนตัว – คลีนคร้าบ (CleanKrub)</title>
+<style>
+body{font-family:-apple-system,"Prompt","Noto Sans Thai",sans-serif;max-width:760px;margin:0 auto;padding:24px 18px 64px;line-height:1.75;color:#1b2326}
+h1{font-size:1.6rem;margin-bottom:.2em}h2{font-size:1.15rem;margin-top:2em;color:#0a6f78}
+.meta{color:#667;font-size:.9rem}hr{margin:3em 0;border:0;border-top:1px solid #ccd}
+</style>
+</head>
+<body>
+
+<h1>นโยบายความเป็นส่วนตัว</h1>
+<p class="meta">แอป คลีนคร้าบ (CleanKrub) · อัปเดตล่าสุด: 3 ธันวาคม 2569 (2026-12-03)</p>
+
+<p>คลีนคร้าบช่วยคุณหารูปที่ไม่จำเป็นในเครื่อง เช่น สกรีนช็อต QR จ่ายเงิน สลิป และรูปซ้ำ เพื่อเพิ่มพื้นที่เก็บข้อมูล เราให้ความสำคัญกับความเป็นส่วนตัว เพราะรูปในเครื่องของคุณเป็นข้อมูลที่ละเอียดอ่อน</p>
+
+<h2>สรุปสั้น ๆ</h2>
+<ul>
+<li>ประมวลผลรูปทั้งหมด <b>บนเครื่องของคุณ</b></li>
+<li><b>ไม่อัปโหลด</b> รูป ข้อความในรูป หรือผลการสแกนไปยังเซิร์ฟเวอร์ของเรา หรือของบุคคลที่สาม</li>
+<li>ไม่มีบัญชีผู้ใช้ ไม่มีโฆษณา ไม่มีการขายข้อมูล</li>
+<li>รูปที่ลบจะไปอยู่ในถังขยะของระบบก่อน และต้องได้รับการยืนยันจากคุณทุกครั้ง</li>
+</ul>
+
+<h2>1. ข้อมูลที่แอปเข้าถึง</h2>
+<p><b>รูปภาพในคลังรูปของเครื่อง</b> แอปขอสิทธิ์อ่านรูป (READ_MEDIA_IMAGES บน Android, Photos บน iOS) เพื่อ:</p>
+<ul>
+<li>แสดงรายการสกรีนช็อต</li>
+<li>ตรวจหา QR code ที่เป็นรหัสจ่ายเงิน (เช่น PromptPay) สลิปโอนเงิน และสกรีนช็อตรหัส OTP โดยอ่านข้อความในรูปด้วยเทคโนโลยีจดจำตัวอักษร (OCR) ที่ทำงานบนเครื่อง รวมถึงอ่านภาษาไทย</li>
+<li>เปรียบเทียบรูปเพื่อหารูปซ้ำหรือรูปที่เหมือนกัน โดยสร้างลายนิ้วมือภาพ (hash) จากภาพย่อขนาดเล็กบนเครื่อง</li>
+<li>แสดงตัวอย่างรูปให้คุณเลือกลบหรือเก็บไว้</li>
+</ul>
+<p>แอปขอสิทธิ์เข้าถึงตำแหน่งในรูป (ACCESS_MEDIA_LOCATION) เพื่อให้อ่านรูปต้นฉบับได้ครบถ้วนตามที่ระบบกำหนด แอปไม่ได้นำตำแหน่งไปใช้หรือบันทึกไว้</p>
+
+<h2>2. ข้อมูลที่เก็บไว้ในเครื่อง</h2>
+<p>แอปเก็บข้อมูลต่อไปนี้ในพื้นที่เก็บข้อมูลส่วนตัวของแอปบนเครื่องคุณเท่านั้น:</p>
+<ul>
+<li><b>รายการรูปที่กันไว้</b> (รหัสอ้างอิงของรูปที่คุณเลือก "เก็บไว้") เพื่อไม่ให้แอปเสนอลบรูปเหล่านั้น</li>
+<li><b>แคชผลสแกน</b> (รหัสรูป เวลาแก้ไข ผลว่าเป็น QR/สลิป/OTP หรือไม่ และ hash ของรูป) เพื่อให้สแกนครั้งถัดไปเร็วขึ้น ไม่มีเนื้อหาของรูปหรือข้อความที่อ่านได้</li>
+<li><b>การตั้งค่า</b> เช่น ความเข้มงวดในการจับรูปซ้ำ การเปิด/ปิดอ่านสลิปภาษาไทย และสถานะว่าดูหน้าแนะนำแล้ว</li>
+</ul>
+<p>คุณล้างแคชได้ในหน้า ตั้งค่า และลบข้อมูลทั้งหมดได้โดยล้างข้อมูลหรือถอนการติดตั้งแอป</p>
+
+<h2>3. การแชร์ข้อมูลกับบุคคลที่สาม</h2>
+<p>เราไม่ส่ง ขาย หรือแบ่งปันรูปหรือข้อมูลส่วนบุคคลของคุณกับบุคคลที่สาม</p>
+<p>แอปใช้ชุดเครื่องมือ Google ML Kit (อ่านบาร์โค้ด/QR และจดจำข้อความ) ซึ่งทำงานบนเครื่อง ตัวรูปไม่ถูกส่งออกจากเครื่อง อย่างไรก็ตาม ML Kit อาจส่งข้อมูลทางเทคนิคที่ไม่ระบุตัวตน เช่น ประสิทธิภาพการทำงานและข้อผิดพลาด ไปยัง Google ตามที่ระบุไว้ใน
+<a href="https://developers.google.com/ml-kit/terms">ML Kit Terms</a> และ
+<a href="https://policies.google.com/privacy">นโยบายความเป็นส่วนตัวของ Google</a>
+ข้อมูลเหล่านี้ไม่มีรูปหรือข้อความที่อ่านจากรูปของคุณ</p>
+<p>แอปไม่ได้ใช้บริการวิเคราะห์การใช้งาน (analytics) บริการโฆษณา หรือบริการรายงานข้อผิดพลาดของบุคคลที่สาม</p>
+
+<h2>4. การลบรูป</h2>
+<p>รูปจะถูกลบเมื่อคุณกดยืนยันเท่านั้น รูปที่ลบจะถูกย้ายไปที่ถังขยะของระบบก่อน (บนอุปกรณ์ที่รองรับ) คุณจึงกู้คืนได้ภายในระยะเวลาที่ระบบกำหนด แอปไม่ลบรูปโดยอัตโนมัติ และไม่เสนอลบรูปที่คุณกันไว้</p>
+
+<h2>5. เด็ก</h2>
+<p>แอปไม่ได้เก็บข้อมูลส่วนบุคคลจากผู้ใช้ทุกวัย รวมถึงเด็ก</p>
+
+<h2>6. ความปลอดภัย</h2>
+<p>เพราะข้อมูลอยู่ในเครื่องของคุณและไม่ถูกส่งออก ความปลอดภัยของข้อมูลจึงขึ้นกับการล็อกหน้าจอและความปลอดภัยของอุปกรณ์ของคุณเป็นหลัก</p>
+
+<h2>7. สิทธิ์ของคุณ</h2>
+<p>คุณเพิกถอนสิทธิ์เข้าถึงรูปได้ทุกเมื่อในการตั้งค่าของระบบ (แอปจะไม่สามารถสแกนได้จนกว่าจะอนุญาตอีกครั้ง) และลบข้อมูลของแอปได้ตามข้อ 2 เนื่องจากเราไม่เก็บข้อมูลของคุณบนเซิร์ฟเวอร์ จึงไม่มีข้อมูลที่ต้องขอให้เราลบ</p>
+
+<h2>8. การเปลี่ยนแปลงนโยบาย</h2>
+<p>หากมีการเปลี่ยนแปลง เราจะอัปเดตหน้านี้พร้อมวันที่ล่าสุด หากเปลี่ยนแปลงสำคัญ เราจะแจ้งในแอป</p>
+
+<h2>9. ติดต่อเรา</h2>
+<p>ผู้พัฒนา: TODECH<br>อีเมล: <b>[ใส่อีเมลติดต่อ]</b></p>
+
+<hr>
+
+<h1 lang="en">Privacy Policy</h1>
+<p class="meta" lang="en">CleanKrub app · Last updated: December 3, 2026</p>
+
+<div lang="en">
+<p>CleanKrub helps you find unneeded photos on your device, such as screenshots, payment QR codes, bank slips, OTP screenshots and duplicates, so you can free up storage.</p>
+
+<h2>Summary</h2>
+<ul>
+<li>All photo processing happens <b>on your device</b>.</li>
+<li>We do <b>not upload</b> your photos, text found in them, or scan results to our servers or any third party.</li>
+<li>No accounts, no ads, no sale of data.</li>
+<li>Deleted photos go to the system trash first, and every deletion needs your confirmation.</li>
+</ul>
+
+<h2>1. Data the app accesses</h2>
+<p>With your permission, the app reads photos in your gallery (READ_MEDIA_IMAGES on Android, Photos on iOS) to list screenshots, detect payment QR codes, bank slips and OTP screenshots using on-device barcode scanning and OCR (including Thai), find duplicate photos by computing small image fingerprints (hashes) locally, and show previews for you to review. The app also requests access to photo location metadata (ACCESS_MEDIA_LOCATION) so that original images can be read as the system requires; location is not used or stored.</p>
+
+<h2>2. Data stored on your device</h2>
+<p>The app stores the following in its private storage on your device only: IDs of photos you chose to keep (Protected list); a scan cache (photo ID, modified time, detection result, image hash), which contains no photo content or recognized text; and your settings. You can clear the cache in Settings, and remove all app data by clearing storage or uninstalling.</p>
+
+<h2>3. Third parties</h2>
+<p>We do not share or sell your photos or personal data. The app uses Google ML Kit for on-device barcode scanning and text recognition. Your photos are not sent off the device, but ML Kit may send anonymous technical data (such as performance and error metrics) to Google as described in the <a href="https://developers.google.com/ml-kit/terms">ML Kit Terms</a> and <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. This data does not include your photos or text recognized from them. The app uses no analytics, advertising or third-party crash-reporting services.</p>
+
+<h2>4. Deleting photos</h2>
+<p>Photos are deleted only after you confirm. They are moved to the system trash first on supported devices so you can restore them. The app never deletes automatically and never suggests deleting photos you protected.</p>
+
+<h2>5. Children</h2>
+<p>The app does not collect personal information from users of any age, including children.</p>
+
+<h2>6. Your choices</h2>
+<p>You can revoke photo access at any time in system settings and delete app data as described above. Because we hold no data about you on servers, there is nothing for us to delete on your behalf.</p>
+
+<h2>7. Changes</h2>
+<p>We will update this page, and the date above, if this policy changes.</p>
+
+<h2>8. Contact</h2>
+<p>Developer: TODECH<br>Email: <b>[add contact email]</b></p>
+</div>
+
+</body>
+</html>
