@@ -33,7 +33,7 @@ h1{font-size:1.6rem;margin-bottom:.2em}h2{font-size:1.15rem;margin-top:2em;color
 <li>เปรียบเทียบรูปเพื่อหารูปซ้ำหรือรูปที่เหมือนกัน โดยสร้างลายนิ้วมือภาพ (hash) จากภาพย่อขนาดเล็กบนเครื่อง</li>
 <li>แสดงตัวอย่างรูปให้คุณเลือกลบหรือเก็บไว้</li>
 </ul>
-<p>แอปขอสิทธิ์เข้าถึงตำแหน่งในรูป (ACCESS_MEDIA_LOCATION) เพื่อให้อ่านรูปต้นฉบับได้ครบถ้วนตามที่ระบบกำหนด แอปไม่ได้นำตำแหน่งไปใช้หรือบันทึกไว้</p>
+<p>แอปไม่ขอสิทธิ์เข้าถึงข้อมูลตำแหน่งในรูป และไม่อ่านหรือบันทึกตำแหน่งที่ถ่ายรูป</p>
 
 <h2>2. ข้อมูลที่เก็บไว้ในเครื่อง</h2>
 <p>แอปเก็บข้อมูลต่อไปนี้ในพื้นที่เก็บข้อมูลส่วนตัวของแอปบนเครื่องคุณเท่านั้น:</p>
@@ -88,7 +88,7 @@ h1{font-size:1.6rem;margin-bottom:.2em}h2{font-size:1.15rem;margin-top:2em;color
 </ul>
 
 <h2>1. Data the app accesses</h2>
-<p>With your permission, the app reads photos in your gallery (READ_MEDIA_IMAGES on Android, Photos on iOS) to list screenshots, scan your library (when you start a scan) to detect payment QR codes, bank slips and OTP screenshots using on-device barcode scanning and OCR (including Thai), find duplicate photos by computing small image fingerprints (hashes) locally, and show previews for you to review. The app also requests access to photo location metadata (ACCESS_MEDIA_LOCATION) so that original images can be read as the system requires; location is not used or stored.</p>
+<p>With your permission, the app reads photos in your gallery (READ_MEDIA_IMAGES on Android, Photos on iOS) to list screenshots, scan your library (when you start a scan) to detect payment QR codes, bank slips and OTP screenshots using on-device barcode scanning and OCR (including Thai), find duplicate photos by computing small image fingerprints (hashes) locally, and show previews for you to review. The app does not request access to photo location metadata and does not read or store where photos were taken.</p>
 
 <h2>2. Data stored on your device</h2>
 <p>The app stores the following in its private storage on your device only: IDs of photos you chose to keep (Protected list); IDs of photos in the in-app trash (the photos themselves stay on your device until you delete them permanently); a scan cache (photo ID, modified time, detection result, image hash), which contains no photo content or recognized text; and your settings (including app language). You can clear the cache in Settings, and remove all app data by clearing storage or uninstalling.</p>
